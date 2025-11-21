@@ -1,0 +1,116 @@
+﻿# FlexTime — Gestão Inteligente do Trabalho Híbrido
+
+## Integrantes
+- **Lívia de Oliveira Lopes — RM 556281**
+- **Henrique Pecora — RM 556612**
+- **Santhiago De Gobbi — RM 98420**
+
+---
+
+#  Sobre o Projeto
+
+O **FlexTime** é uma API desenvolvida para a disciplina **Advanced Business Development with .NET** da FIAP.  
+Ela apoia empresas no modelo híbrido, permitindo acompanhar:
+
+- Produtividade dos colaboradores  
+- Check-ins e horários de trabalho  
+- Progresso de tarefas  
+- Relatórios semanais inteligentes  
+
+Construída com **.NET 8**, seguindo boas práticas REST, versionamento, paginação, HATEOAS e observabilidade.
+
+---
+
+#  Arquitetura da Solução
+
+- **ASP.NET Core 8 Web API**
+- **Entity Framework Core 8**
+- **SQLite (execução local)**
+- **Swagger + OpenAPI**
+- **Versionamento da API**
+- **Paginação**
+- **HATEOAS**
+- **HealthCheck**
+- **xUnit (estrutura para testes)**
+
+---
+
+#  Endpoints Principais
+
+### Usuários  
+- POST `/api/v1/Usuarios`  
+- GET `/api/v1/Usuarios`  
+- GET `/api/v1/Usuarios/{id}`  
+- PUT `/api/v1/Usuarios/{id}`  
+- DELETE `/api/v1/Usuarios/{id}`  
+
+### Tarefas  
+- POST `/api/v1/Tarefas`  
+- GET `/api/v1/Tarefas?usuarioId=`  
+
+### Checkins  
+- POST `/api/v1/Checkins`  
+- GET `/api/v1/Checkins/{id}`  
+- PUT `/api/v1/Checkins/{id}/finalizar`  
+
+### Horários  
+- POST `/api/v1/Horarios`  
+- GET `/api/v1/Horarios?usuarioId=`  
+
+### Relatório de Produtividade  
+- GET `/api/v1/Relatorios/semanal?usuarioId=&dataReferencia=`  
+
+### HealthCheck  
+- GET `/health`  
+
+---
+
+# ▶️ Como Executar
+
+1. Restaurar dependências:
+```bash
+dotnet restore
+Rodar a API:
+
+bash
+Copiar código
+dotnet run
+Abrir o Swagger:
+- http://localhost:5000/swagger
+
+Testes da API (Swagger)
+Todos os endpoints podem ser testados diretamente no Swagger UI.
+
+Acessar:
+http://localhost:5000/swagger
+
+Testes obrigatórios:
+✔ Usuários
+Criar, listar, buscar por ID, atualizar, excluir
+
+Paginação funcionando
+
+HATEOAS ativo
+
+✔ Tarefas
+Criar tarefa
+
+Listar tarefas do usuário
+
+✔ Checkins
+Criar check-in
+
+Finalizar check-in
+
+Buscar por ID
+
+✔ Horários
+Criar horário
+
+Listar horários
+
+✔ Relatório semanal
+Gerar relatório de produtividade por usuário
+
+✔ HealthCheck
+Verificar status da API
